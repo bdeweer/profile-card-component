@@ -1,0 +1,130 @@
+:root {
+  /* White */
+  --white-color: hsl(0, 0%, 100%);
+
+  /* Gray */
+  --gray-500-color: hsl(227, 10%, 46%);
+  --gray-100-color: hsl(225, 10%, 92%);
+
+  /* Blue */
+  --blue-600-color: hsl(182, 79%, 39%);
+  --blue-400-color: hsl(183, 62%, 54%);
+
+  /* Navy */
+  --navy-950-color: hsl(229, 23%, 23%);
+
+  /* Gradient */
+  --gradient-1-start: hsl(174, 100%, 46%);
+  --gradient-1-end: hsl(195, 91%, 27%);
+  --gradient-1: linear-gradient(
+    to right,
+    var(--gradient-1-start),
+    var(--gradient-1-end)
+  );
+
+  --spacing-100: 0.5rem; /* 8px */
+  --spacing-200: 1rem; /* 16px */
+  --spacing-300: 1.5rem; /* 24px */
+  --spacing-700: 3.5rem; /* 56px */
+}
+
+html {
+  font-size: 18px;
+}
+
+body {
+  display: grid;
+  place-items: center; /*Aligne horizontalement et verticalement (uniquemnet pour display: grid) */
+  min-width: 320px; /* Sécurité pour très petit écran */
+  margin-inline: auto;
+
+  /*background-size: 100% auto;*/
+
+  background-color: var(--blue-600-color);
+
+  background-image:
+    url("../images/bg-pattern-top.svg"), url("../images/bg-pattern-bottom.svg");
+
+  background-position:
+    right 50vw bottom 50vh,
+    /* Pattern du haut : en haut à gauche (dépassant) */ left 50vw top 50vh; /* Pattern du bas : en bas à droite (dépassant) */
+
+  background-repeat: no-repeat;
+
+  /* Centrage du contenu */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+main {
+  background: var(--white-color);
+  max-width: 326px;
+  border-radius: 10px;
+
+  @media (min-width: 768px) {
+    max-width: 350px;
+  }
+}
+
+main {
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+main > div {
+  background: var(--white-color);
+}
+
+.card-header {
+  position: relative; /* 
+  position: relative; signifie que l'élément reste dans le flux normal de la page, mais que je peux le déplacer par rapport à sa position d'origine grâce aux propriétés top, right, bottom et left. Cela permet d'ajouter légèrement un élément.
+  position: relative; permet également de service de référence à un enfant en position: absolute. C'est ce qu'on fait ici */
+}
+
+.profile-image {
+  position: absolute;
+  left: 50%; /* Décallage l'image de 50% par rapport au card-header qui lui sert de base via sa position relative*/
+  bottom: 0; /* Permet de coller l'image au bas du .card-header */
+
+  /* L'image n'est pas centré car son point d'ancrage est son coin supérieur gauche */
+  transform: translate(
+    -50%,
+    50%
+  ); /* Déplace l'image de sa propre largeur et hauteur de 50% vers la gauche et vers le bas */
+  border-radius: 50%;
+  border: 5px solid white;
+}
+
+.card-body {
+  padding-top: 72px;
+  text-align: center;
+}
+
+.card-stats {
+  display: flex;
+  justify-content: space-around; /* ou space-evenly */
+  padding: var(--spacing-300) 0;
+}
+
+hr {
+  margin-block-start: var(--spacing-300);
+  border: none;
+  border-top: 1px solid var(--gray-100-color);
+}
+
+.age {
+  margin-inline-start: 5px;
+}
+
+.gray-500 {
+  color: var(--gray-500-color);
+}
+
+.gray-950 {
+  color: var(--gray-950-color);
+}
+
+p {
+  margin-block-start: 10px;
+}
